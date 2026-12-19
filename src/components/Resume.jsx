@@ -7,7 +7,7 @@ import {
   email,
   profiles,
 } from "../data/profile.js";
-import { projects } from "../data/projects.js";
+import { featured } from "../data/projects.js";
 import { Arrow } from "./Shared.jsx";
 export function Resume() {
   return (
@@ -31,7 +31,7 @@ export function Resume() {
         </div>
       ))}
       <h2>Selected projects</h2>
-      {projects.map((p) => (
+      {featured.map((p) => (
         <p key={p.slug}>
           <strong>
             <a href={"https://github.com/" + p.repo}>{p.name}</a>

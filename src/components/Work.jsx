@@ -1,5 +1,5 @@
 import React from "react";
-import { projects, archive } from "../data/projects.js";
+import { featured, archive } from "../data/projects.js";
 import { Photo, Arrow } from "./Shared.jsx";
 
 function Schedule() {
@@ -55,17 +55,19 @@ export function Work() {
       <div className="wrap">
         <div className="label">01 / Project index</div>
         <h2>Selected work</h2>
-        {projects.map((p, i) => (
+        {featured.map((p, i) => (
           <a href={"/work/" + p.slug + "/"} key={p.slug} className="feature">
             <Media project={p} />
             <div>
               <div className="label">
                 0{i + 1} / {p.category}
+                {p.video && " / " + p.status}
               </div>
               <h3>{p.name}</h3>
               <p>{p.summary}</p>
               <div className="line">
-                Read case study <Arrow />
+                {p.video ? "Watch intro & read case study" : "Read case study"}{" "}
+                <Arrow />
               </div>
             </div>
           </a>
@@ -75,7 +77,9 @@ export function Work() {
           <a
             className="archive"
             key={slug}
-            href={"https://github.com/Sukh767/" + slug}
+            href={
+              slug.startsWith("/") ? slug : "https://github.com/Sukh767/" + slug
+            }
           >
             <strong>{name}</strong>
             <span>{desc}</span>
@@ -87,8 +91,34 @@ export function Work() {
     </section>
   );
 }
+function ScreenTour({ screens }) {
+  return (
+    <fieldset className="tour">
+      <legend>Product screens</legend>
+      <div className="screens">
+        {screens.map(([image, title, description], index) => (
+          <React.Fragment key={image}>
+            <label>
+              <input type="radio" name="screen" defaultChecked={index === 0} />
+              <span className="label">0{index + 1}</span> {title}
+            </label>
+            <figure>
+              <a
+                href={"/images/" + image + "-1440.webp"}
+                aria-label={"Enlarge " + title}
+              >
+                <Photo media={[image, title + " screen"]} />
+              </a>
+              <figcaption>{description}</figcaption>
+            </figure>
+          </React.Fragment>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 export function Project({ project: p }) {
-  const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const next = featured[(featured.indexOf(p) + 1) % featured.length];
   return (
     <article className="wrap pad study">
       <a className="line" href="/#work">
@@ -102,7 +132,31 @@ export function Project({ project: p }) {
         </span>
         <span>{p.stack}</span>
       </div>
-      <Media project={p} eager />
+      {p.video ? (
+        <figure className="demo">
+          <video
+            controls
+            playsInline
+            preload="none"
+            width="1440"
+            height="720"
+            src={p.video.src}
+            poster={"/images/" + p.media[0] + "-1440.webp"}
+            aria-label={p.name + " introduction"}
+            aria-describedby="tour-caption"
+          >
+            <a href={p.video.src}>Download the introduction</a>
+          </video>
+          <figcaption id="tour-caption">
+            <span className="label">
+              Intro film / {p.video.duration} / Silent
+            </span>
+            {p.video.caption}
+          </figcaption>
+        </figure>
+      ) : (
+        <Media project={p} eager />
+      )}
       <div className="split pad">
         <aside>
           <h2>{p.flowTitle}</h2>
@@ -139,6 +193,7 @@ export function Project({ project: p }) {
           ))}
         </div>
       </div>
+      {p.screens && <ScreenTour screens={p.screens} />}
       <a className="line" href={"/work/" + next.slug + "/"}>
         Next project — {next.name} <Arrow />
       </a>

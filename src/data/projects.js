@@ -1,73 +1,88 @@
 export const projects = [
   {
     slug: "scan-and-dine",
-    name: "Scan & Dine",
-    category: "Restaurant platform",
+    name: "Scan&Dine",
+    category: "QR restaurant management",
     status: "In development",
     summary:
-      "A QR ordering platform built around a dining session, from the first scan to a planned shared bill.",
+      "I’m building a QR-based restaurant management system so guests can order at their own pace and waiters know which table each dish goes to.",
     stack: "React · Node.js · Express · MongoDB",
-    repo: "Codenysk/scan-and-dine",
+    repo: "Sukh767/scan-and-dine-v2",
     media: [
       "dining",
-      "Scan & Dine restaurant discovery screen with a search bar and burger photograph",
+      "Scan&Dine landing page overlooking a lakeside restaurant terrace",
     ],
-    detail: [
-      "restaurants",
-      "Restaurant listings with table booking controls in the earlier app",
+    video: {
+      src: "/videos/scan-dine-intro.mp4",
+      caption:
+        "A guest explores the landing page, browses nearby restaurants and opens a restaurant profile. The tour ends in light mode.",
+      duration: "0:37",
+    },
+    screens: [
+      [
+        "tables",
+        "Table management",
+        "Owners can see which tables are available, occupied or reserved across the restaurant.",
+      ],
+      [
+        "menu",
+        "Menu editor",
+        "Owners can update dishes and mark an item unavailable without deleting it.",
+      ],
+      [
+        "restaurants",
+        "Restaurant discovery",
+        "Guests can narrow the restaurant list by city and cuisine before opening a profile.",
+      ],
+      [
+        "hours",
+        "Opening hours",
+        "The onboarding prototype lets an owner set opening and closing times for each day.",
+      ],
     ],
-    caption: "Restaurant discovery in the original team project",
+    flowTitle: "How dining will work",
     flow: [
-      "Scan QR",
-      "Open session",
-      "Browse menu",
-      "Place orders",
-      "Combine bill",
-      "Pay",
-      "Close session",
+      "Scan at the table",
+      "Register and browse",
+      "Place the first order",
+      "Track your order",
+      "Settle the bill",
     ],
-    flowTitle: "Proposed dining journey",
     steps: [
-      "The printed code identifies a restaurant and a table. It can stay in place across visits.",
-      "Start a new visit or join the active one at this table. The session ID keeps groups separate.",
-      "Show the menu for this restaurant while retaining the current session.",
-      "Attach each round to the same session, even when different guests order.",
-      "Collect the session’s orders into one itemized bill.",
-      "Record the payment against that bill and check its status before accepting a retry.",
-      "Close the paid visit and release the table for its next group.",
+      "Each table has its own printed QR code. Scan it to open the restaurant’s page with your table number already selected.",
+      "New to Scan&Dine? Register once and the menu opens for the table you scanned. Browse the menu and add dishes to your cart at your own pace.",
+      "The first order starts a dining session and marks the table occupied. If you add drinks or dessert later, they go on the same bill.",
+      "Follow each dish from “Preparing” to “Ready to serve” to “Served.” The waiter sees the order and the table number together.",
+      "Pay online, by card or in cash. The table stays occupied until the payment is confirmed, then it becomes available for the next group.",
     ],
     notes: [
       [
-        "One table, many orders",
-        "Imagine ordering a starter, then adding drinks from another phone. The restaurant needs to know which items belong on the same bill. A table number alone is ambiguous as soon as the next group sits down.",
+        "“Could we have five more minutes?”",
+        "I’ve asked a waiter that question, only to find we were still deciding when they came back. That’s where Scan&Dine started. I wanted guests to take their time and send an order the moment they’re ready, without making a waiter keep checking back.",
       ],
       [
-        "The first version",
-        "I worked in a team of three on the original MERN application. We built QR ordering, reservations and a PayPal integration. The screenshots here show that version. The current rebuild starts with a different question. What ties a whole visit together?",
+        "Where does this dish go?",
+        "Picture two tables ordering the same dish. When the kitchen marks one ready, the waiter needs to know which table it belongs to. I designed the order record to link each dish to a table and a dining session. The plan is to show staff “Table 4 · Ready to serve” while diners follow the same order on their phones.",
       ],
       [
-        "A session per visit",
-        "The QR code identifies the table. A dining session represents the visit. In the proposed flow, every order refers to the session, so a bill can include multiple rounds. Closing the session draws a boundary between this group and the next.",
+        "One printed code, a changing menu",
+        "I put a table link in the QR code and kept the menu on the server. That lets an owner change a price or mark a dish unavailable without reprinting every code. The table number tells staff where to go. A separate session ID keeps today’s lunch bill apart from the next group’s orders.",
       ],
       [
-        "Three views of one service",
-        "Guests need a menu, restaurant staff need table and menu controls, and platform administrators need to review restaurants. Separate React apps can share workspace packages and call the same REST API. Controllers handle requests, services apply dining rules and repositories handle MongoDB access.",
+        "A separate dashboard for owners",
+        "Guests browse restaurants in one React app. Owners manage categories, dishes and tables in another. I kept the two apps in a pnpm monorepo so they can share authentication and API code. An Express backend stores the data in MongoDB. I’m planning employee management and a live order queue for the owner dashboard.",
       ],
       [
-        "Where the build stands",
-        "The current code includes authentication, restaurant approval, menus, tables and dining-session services. The frontend direction uses Vite and Tailwind CSS, with React Query for server data and Zustand for local UI state.",
-      ],
-      [
-        "What comes next",
-        "The next step is connecting orders to a consolidated bill, then coordinating payment and closure. A useful test is a payment retry after a dropped connection. It should settle the same bill once. Reservations and analytics are also on the roadmap for this version.",
+        "When should a table count as occupied?",
+        "I’ve built QR previews and a Start Session control for owners. The current menu API requires an active session, which marks the table occupied before anyone orders. My next step is to let registered guests browse first and start the session with the first order. Live tracking and payment confirmation are planned.",
       ],
     ],
   },
   {
     slug: "appointment-system",
-    name: "Clinic appointments",
+    name: "Healthcare management system",
     category: "Healthcare software",
-    status: "Full-stack project",
+    status: "Java-stack project",
     summary:
       "Patient and doctor dashboards that share one appointment schedule, with different permissions for each side.",
     stack: "React · Spring Boot · Hibernate · MySQL",
@@ -100,6 +115,7 @@ export const projects = [
   },
   {
     slug: "proshop",
+    archived: true,
     name: "ProShop",
     category: "E-commerce",
     status: "Full-stack project",
@@ -131,7 +147,11 @@ export const projects = [
     ],
   },
 ];
+export const featured = projects.filter((project) => !project.archived);
 export const archive = [
+  ...projects
+    .filter((project) => project.archived)
+    .map((p) => [p.name, p.category, p.stack, "/work/" + p.slug + "/"]),
   ["Nexify", "Commerce administration", "React · Node.js", "Nexify"],
   [
     "Crop yield prediction",

@@ -31,7 +31,7 @@ const pages = [
     path: "/",
     title: name + " — Software Developer",
     description:
-      "Mobile applications, web products and backend services by Sukharanjan Jana. Explore Scan & Dine, healthcare scheduling and enterprise mobile work.",
+      "Explore Sukharanjan Jana’s work on Scan&Dine, a QR-based restaurant management system, healthcare scheduling and enterprise mobile apps.",
     content: <Home />,
   },
   {

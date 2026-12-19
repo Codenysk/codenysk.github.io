@@ -299,3 +299,102 @@ details[open] summary::after {
     position: static;
   }
 }
+.bio p a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.study .demo {
+  margin: 0;
+}
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--ink);
+}
+.demo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px var(--gap);
+  align-items: baseline;
+  color: var(--muted);
+}
+.demo .label {
+  color: var(--ink);
+}
+.tour {
+  border: 0;
+  border-bottom: var(--edge);
+  min-width: 0;
+  margin: 0 0 var(--gap);
+  padding: 0 0 var(--pad);
+}
+.tour legend {
+  font: 400 clamp(36px, 5vw, 92px)/1.1 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  padding: 0 0 var(--gap);
+}
+.screens {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  column-gap: var(--gap);
+  grid-template-rows: repeat(4, auto) 1fr;
+}
+.screens label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  cursor: pointer;
+  font-weight: 750;
+  font-size: clamp(16px, 1.3vw, 24px);
+  padding: 1em 0.6em;
+  border-top: var(--edge);
+}
+.screens input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.screens label:hover {
+  background: var(--soft);
+}
+.screens label:has(:checked) {
+  background: var(--ink);
+  color: var(--lime);
+}
+.screens label:has(:focus-visible) {
+  outline: 3px solid #3174ff;
+  z-index: 1;
+}
+.screens figure {
+  display: none;
+  grid-area: 1/2/6/3;
+  margin: 0;
+}
+.screens label:has(:checked) + figure {
+  display: block;
+}
+.screens a {
+  display: block;
+  cursor: zoom-in;
+  border: var(--edge);
+}
+@media (max-width: 700px) {
+  .screens {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 0;
+  }
+  .screens label {
+    font-size: 14px;
+    gap: 0.5em;
+  }
+  .screens figure {
+    grid-area: 3/1/4/3;
+    margin-top: var(--gap);
+  }
+}

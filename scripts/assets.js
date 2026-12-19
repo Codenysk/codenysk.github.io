@@ -4,8 +4,11 @@ const out = "static/images";
 await mkdir(out, { recursive: true });
 for (const [name, file] of Object.entries({
   portrait: "sukh image'",
-  dining: "scan4",
-  restaurants: "scan1",
+  dining: "scandine1",
+  hours: "scandine4",
+  tables: "scandine6",
+  restaurants: "scandine7",
+  menu: "scandine8",
   store: "ecommerce1",
   product: "ecommerce5",
 })) {

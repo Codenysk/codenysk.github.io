@@ -119,7 +119,7 @@ export function Photo({ media: [name, alt], eager = false }) {
       {...(eager ? { fetchpriority: "high" } : {})}
       alt={alt}
       width={w}
-      height={portrait ? 1448 : 717}
+      height={portrait ? 1448 : ["store", "product"].includes(name) ? 717 : 720}
     />
   );
 }

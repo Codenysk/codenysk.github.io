@@ -64,6 +64,13 @@ async function checkPages() {
         path + " overflow at " + width,
       );
       if ([390, 768, 1440].includes(width)) {
+        // Full-page screenshots alone don't trigger native lazy loading below the fold.
+        const screen = page.locator(".screens figure:visible img");
+        if (await screen.count()) {
+          await screen.scrollIntoViewIfNeeded();
+          await screen.evaluate((img) => img.decode());
+          await page.evaluate(() => window.scrollTo(0, 0));
+        }
         const report = await page.evaluate(async () =>
           (await window.axe.run()).violations.map((v) => [
             v.id,
@@ -81,6 +88,15 @@ async function checkPages() {
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  const color = (selector) =>
+    page.locator(selector).evaluate((el) => getComputedStyle(el).color);
+  const original = await color(".brand");
+  await page.hover(".brand");
+  assert.notEqual(await color(".brand"), original);
+  await page.hover(".cover h1 > span:last-child");
+  assert.notEqual(await color(".nickname"), original);
+  assert.equal(await color(".cover h1 > span:first-child"), original);
+  assert.equal(await color(".cover h1 > span:last-child"), original);
   await page.click("#toggle");
   await page.keyboard.press("Escape");
   assert.ok(await page.isHidden("#links"));
@@ -91,6 +107,31 @@ async function checkPages() {
   await page.locator(".feature").first().click();
   await page.locator(".flow summary").first().press("Enter");
   assert.ok(await page.isVisible(".flow details[open] p"));
+  assert.equal(
+    await page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .some((entry) => entry.name.endsWith(".mp4")),
+    ),
+    false,
+  );
+  await page.locator("video").evaluate((video) => video.play());
+  await page.waitForFunction(
+    () => document.querySelector("video").currentTime > 0,
+  );
+  await page.locator("video").evaluate((video) => video.pause());
+  const radios = page.getByRole("radio");
+  await radios.first().focus();
+  for (const image of ["tables", "menu", "restaurants", "hours"]) {
+    const current = page.locator(".screens figure:visible img");
+    assert.match(
+      await current.getAttribute("src"),
+      new RegExp("/" + image + "-"),
+    );
+    await current.scrollIntoViewIfNeeded();
+    await current.evaluate((img) => img.decode());
+    await page.keyboard.press("ArrowDown");
+  }
   await page.goto("/resume/");
   const download = page.waitForEvent("download");
   await page.click("[download]");

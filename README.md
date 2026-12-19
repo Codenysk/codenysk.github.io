@@ -1,6 +1,6 @@
 # Sukharanjan Jana — software developer
 
-An editorial portfolio with an illustrated cover, a work index, three engineering case studies, experience, education and contact links. The homepage keeps the career story together. Individual projects and the résumé have their own shareable URLs.
+An editorial portfolio with an illustrated cover, a work index, two featured case studies and a project archive, experience, education and contact links. The homepage keeps the career story together. Individual projects and the résumé have their own shareable URLs.
 
 ## Local setup
 
@@ -44,8 +44,28 @@ Copy .env.example to .env.local for local configuration, or set SITE_URL in the 
 3. Serve /404.html with HTTP 404 for unknown paths. Avoid SPA rewrites. On hosts supporting _headers, hashed bundles cache for a year and images revalidate after a day. On other hosts configure equivalent rules and revalidate HTML on every visit.
 4. Check direct navigation to /work/scan-and-dine/ and /resume/, the download, keyboard navigation and the social preview at the final origin. Test real mobile devices and deployed performance after release.
 
+## Replacing Scan&Dine media
+
+The homepage and /work/scan-and-dine/ use the following files under src/assets. Keep replacements at 2:1 (the originals are 1850 × 925). Use sample data without personal details.
+
+| Source | Placement | WebP key |
+| --- | --- | --- |
+| scandine1.png | Selected work and intro poster | dining |
+| scandine6.png | Product screens 01, table management | tables |
+| scandine8.png | Product screens 02, menu management | menu |
+| scandine7.png | Product screens 03, discovery | restaurants |
+| scandine4.png | Product screens 04, opening hours prototype | hours |
+
+Replace a PNG in place or change its mapping in scripts/assets.js. Run `npm run assets` to regenerate the 600, 780 and 1440 px versions, then `npm test`. Edit the media description and screens in src/data/projects.js when the content changes. The alternate sign-ins (scandine2 and scandine3), marketing slide (scandine5) and earlier scan*.png sources stay outside dist.
+
+The video player uses static/videos/scan-dine-intro.mp4. The original src/assets/scan-dine-intro-video.webm stays private to the source tree. The silent 37-second edit uses seconds 3–16, 23–33, 57–60 and 70–81. Replace the MP4 directly with a web-ready 2:1 H.264 clip and update video.duration and video.caption in src/data/projects.js. Keep preload disabled. To reproduce this cut with FFmpeg, write a new file and preview it before replacing the published copy.
+
+```sh
+ffmpeg -i src/assets/scan-dine-intro-video.webm -vf "fps=24,select='between(t,3,15.99)+between(t,23,32.99)+between(t,57,59.99)+between(t,70,80.99)',setpts=N/(24*TB),scale=1440:720:flags=lanczos,fade=t=in:d=0.25,fade=t=out:st=36.65:d=0.35" -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart -map_metadata -1 -an intro-preview.mp4
+```
+
 ## Evidence and limits
 
-The newer résumé supersedes the earlier student biography. The SBI Card and Underrated summaries reflect supplied project context. The original team screenshots belong to the [earlier application](https://github.com/Sukh767/scan-and-dine). The [current workspace](https://github.com/Codenysk/scan-and-dine) informs the session design. The ordering and payment roadmap is labeled separately. The [appointment system](https://github.com/Sukh767/Healthcare_Appointment_Management_System) uses a conceptual schedule illustration. [ProShop](https://github.com/Sukh767/MERN-E-Commerce-Store) uses original storefront images.
+The newer résumé supersedes the earlier student biography. The SBI Card and Underrated summaries reflect supplied project context. The [Scan&Dine V2 workspace](https://github.com/Sukh767/scan-and-dine-v2) informs the in-progress case study. The ordering and payment roadmap is labeled separately. The [appointment system](https://github.com/Sukh767/Healthcare_Appointment_Management_System) uses a conceptual schedule illustration. [ProShop](https://github.com/Sukh767/MERN-E-Commerce-Store) uses original storefront images.
 
 Project links point to public repositories and can change. No live GitHub data or third-party demos are required. LinkedIn blocked automated verification of the existing profile URL. Confirm it manually before launch. A public site build excludes original PDFs, but Git history retains previously tracked source files. Review repository visibility separately before sharing the source.

@@ -28,7 +28,7 @@
   line-height: 1.08;
   margin: 2.45cqw 0 0 -0.018em;
 }
-.cover h1 span {
+.cover h1 > span {
   display: flex;
   align-items: center;
   white-space: nowrap;

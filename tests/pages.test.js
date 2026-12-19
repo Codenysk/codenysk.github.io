@@ -61,3 +61,24 @@ test("discovery metadata uses the configured origin consistently", () => {
     assert.ok(xml.includes("<loc>" + canonical + path + "</loc>"));
   }
 });
+test("the home page highlights Scan&Dine and keeps ProShop in the archive", () => {
+  const home = readFileSync("dist/index.html", "utf8");
+  const [selected, more] = home.split("<h3>More projects</h3>");
+  assert.match(selected, /<h3>Scan&amp;Dine<\/h3>/);
+  assert.match(selected, /In development/);
+  assert.doesNotMatch(selected, /ProShop|<video|\.mp4/);
+  assert.match(more, /href="\/work\/proshop\/"/);
+  assert.match(home, /class="nickname">Sukh<\/span>aranjan/);
+});
+test("Scan&Dine intro and product screenshots ship without raw source files", () => {
+  const study = readFileSync("dist/work/scan-and-dine/index.html", "utf8");
+  const video = study.match(/<video[^>]*>/)[0];
+  assert.match(video, /preload="none"/);
+  assert.match(video, /controls/);
+  assert.doesNotMatch(video, /autoplay/);
+  assert.ok(existsSync("dist" + video.match(/poster="([^"]+)"/)[1]));
+  for (const [, file] of study.matchAll(/(\/images\/[\w-]+\.webp)/g))
+    assert.ok(existsSync("dist" + file), file);
+  assert.equal(globSync("dist/**/*.webm").length, 0);
+  assert.equal(globSync("dist/**/*.png").length, 0);
+});

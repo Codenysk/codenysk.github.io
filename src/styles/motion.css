@@ -30,15 +30,17 @@
   html {
     scroll-behavior: smooth;
   }
-  .cover h1 span {
+  .cover h1 > span {
     animation: cut var(--slow) var(--ease) backwards;
   }
-  .cover h1 span + span {
+  .cover h1 > span + span {
     animation-delay: 90ms;
   }
   .frame img {
     animation: arrive var(--slow) var(--ease);
   }
+  .brand,
+  .nickname,
   .seal svg:first-child,
   .media img,
   .calendar,
@@ -93,4 +95,8 @@ summary:hover,
 }
 .foot a:hover {
   text-decoration: underline;
+}
+.brand:is(:hover, :focus-visible),
+.cover h1:hover .nickname {
+  color: #06D001;
 }

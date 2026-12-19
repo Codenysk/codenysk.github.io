@@ -55,7 +55,9 @@ function Hero() {
           Software developer
         </div>
         <h1>
-          <span>Sukharanjan</span>{" "}
+          <span>
+            <span className="nickname">Sukh</span>aranjan
+          </span>{" "}
           <span>
             Jana <Orbit />
           </span>
@@ -131,9 +133,11 @@ function About() {
             I still ask that question when I’m designing software.
           </p>
           <p>
-            In Scan &amp; Dine, for example, a table and a visit are two
-            different things. Getting that distinction right changes how the
-            menu opens, where each order goes and what ends up on the bill.
+            The idea for <a href="/work/scan-and-dine/">Scan&amp;Dine</a> came
+            from a familiar moment. The waiter comes back, and we still need
+            five more minutes to decide. I’m building a way for guests to order
+            from their table when they’re ready and for staff to see where each
+            dish needs to go.
           </p>
           <p>
             After graduating from KIIT in 2025, I trained in Java full-stack

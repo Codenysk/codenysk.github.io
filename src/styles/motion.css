@@ -1,0 +1,96 @@
+@keyframes cut {
+  from {
+    clip-path: inset(100% 0 0);
+    translate: 0 0.2em;
+  }
+  to {
+    clip-path: inset(-5%);
+    translate: none;
+  }
+}
+@keyframes arrive {
+  from {
+    scale: 1.1;
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: translateY(7%) scale(1.15);
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(32px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .cover h1 span {
+    animation: cut var(--slow) var(--ease) backwards;
+  }
+  .cover h1 span + span {
+    animation-delay: 90ms;
+  }
+  .frame img {
+    animation: arrive var(--slow) var(--ease);
+  }
+  .seal svg:first-child,
+  .media img,
+  .calendar,
+  .orbit,
+  .pill,
+  .line svg,
+  nav a {
+    transition: all var(--quick) var(--ease);
+  }
+  .seal svg:first-child,
+  .media img,
+  .calendar,
+  .orbit {
+    transition-duration: var(--slow);
+  }
+  .seal:hover svg:first-child {
+    rotate: 55deg;
+  }
+  .orbit:hover {
+    rotate: -18deg;
+  }
+  .feature:hover :is(img, svg.calendar) {
+    transform: perspective(800px) rotateY(-7deg) scale(1.04);
+  }
+  .line:hover svg,
+  .feature:hover .line svg {
+    translate: 3px -3px;
+  }
+  @supports (animation-timeline: view()) {
+    .feature,
+    .role {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    .portrait .frame img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+.pill:hover,
+nav a:hover {
+  color: var(--ink);
+  background: var(--lime);
+}
+.archive:hover,
+summary:hover,
+.bio .line:hover {
+  color: var(--lime);
+}
+.foot a:hover {
+  text-decoration: underline;
+}

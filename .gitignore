@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.site/
+.env
+src/assets/*Master_resume.pdf
+dist-checks/

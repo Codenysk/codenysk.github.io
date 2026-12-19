@@ -1,0 +1,36 @@
+@font-face {
+  font-family: Anton;
+  src: url("@fontsource/anton/files/anton-latin-400-normal.woff2")
+    format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --paper: #f4f3eb;
+  --ink: #121310;
+  --lime: #c0fa34;
+  --muted: #56574f;
+  --soft: #e7e6db;
+  --edge: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  --body: Manrope, Arial, sans-serif;
+  --display: Anton, Impact, "Arial Narrow", sans-serif;
+  --meta: "Courier New", monospace;
+  --max: 1690px;
+  --gutter: 5vw;
+  --gap: clamp(20px, 3vw, 58px);
+  --unit: 8px;
+  --pad: clamp(64px, 8vw, 155px);
+  --bar: clamp(74px, 6.6vw, 120px);
+  --top: 10;
+  --round: 100vw;
+  --shadow: 0 20px 50px #10101035;
+  --quick: 220ms;
+  --slow: 760ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -70,6 +70,18 @@ test("the home page highlights Scan&Dine and keeps ProShop in the archive", () =
   assert.match(more, /href="\/work\/proshop\/"/);
   assert.match(home, /class="nickname">Sukh<\/span>aranjan/);
 });
+test("Healthcare keeps its case study URL and links to the current repository", () => {
+  const home = readFileSync("dist/index.html", "utf8");
+  const study = readFileSync("dist/work/appointment-system/index.html", "utf8");
+  const resume = readFileSync("dist/resume/index.html", "utf8");
+  const repo =
+    "https://github.com/Codenysk/Healthcare-Appointment-Management-System";
+  assert.ok(home.includes('href="/work/appointment-system/"'));
+  for (const html of [home, study, resume])
+    assert.ok(html.includes("Healthcare Appointment Management System"));
+  for (const html of [study, resume])
+    assert.ok(html.includes('href="' + repo + '"'));
+});
 test("Scan&Dine intro and product screenshots ship without raw source files", () => {
   const study = readFileSync("dist/work/scan-and-dine/index.html", "utf8");
   const video = study.match(/<video[^>]*>/)[0];

@@ -2,40 +2,58 @@ import React from "react";
 import { featured, archive } from "../data/projects.js";
 import { Photo, Arrow } from "./Shared.jsx";
 
-function Schedule() {
+function Schedule({ change: [, from, to] }) {
   return (
-    <svg className="calendar" viewBox="0 0 540 310" aria-hidden="true">
-      <rect width="540" height="310" fill="#f6f5ec" />
-      <path d="M24 38h40M44 18v40" stroke="#254edc" strokeWidth="13" />
-      <text x="94" y="49" fontSize="34" fontWeight="800" fill="#142459">
-        Appointments
-      </text>
-      <path
-        stroke="#babed0"
-        d="M0 80H540 M0 138H540 M0 196H540 M0 254H540 M108 80V310 M216 80V310 M324 80V310 M432 80V310"
-      />
-      {[0, 1, 2, 3, 4, 5].map((n) => (
-        <rect
-          key={n}
-          x={[8, 116, 116, 224, 332, 440][n]}
-          y={[88, 146, 262, 204, 88, 146][n]}
-          width="92"
-          height={n === 3 ? 96 : 41}
-          rx="6"
-          fill={
-            ["#254edc", "#bdcaff", "#254edc", "#254edc", "#c3fa38", "#bdcaff"][
-              n
-            ]
-          }
-        />
-      ))}
-      <path
-        d="M365 108l9 9 17-18"
-        stroke="#142459"
-        fill="none"
-        strokeWidth="4"
-      />
-    </svg>
+    <div className="calendar" aria-hidden="true">
+      <div className="calendar-title">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <path d="M0 20h40M20 0v40" stroke="#254edc" strokeWidth="13" />
+        </svg>
+        Morning schedule
+      </div>
+      <div>
+        <time>09:00</time> Booked
+      </div>
+      <div>
+        <time>09:30</time> Available
+      </div>
+      <div className="selected-time">
+        <time>10:00</time>
+        <span>
+          {from} → <strong>{to}</strong>
+        </span>
+      </div>
+      <div>
+        <time>10:30</time> Unavailable
+      </div>
+      <div>
+        <time>11:00</time> Available
+      </div>
+    </div>
+  );
+}
+function SlotDemo({ changes }) {
+  return (
+    <div className="slot-demo" role="radiogroup" aria-labelledby="slot-heading">
+      <div id="slot-heading">Explore the 10:00 slot</div>
+      {changes.map((change, i) => {
+        const [action, from, to] = change;
+        return (
+          <React.Fragment key={action}>
+            <label>
+              <input
+                type="radio"
+                name="slot"
+                defaultChecked={i === 0}
+                aria-label={action + ", " + from + " to " + to}
+              />
+              {action}
+            </label>
+            <Schedule change={change} />
+          </React.Fragment>
+        );
+      })}
+    </div>
   );
 }
 function Media({ project, eager }) {
@@ -44,7 +62,7 @@ function Media({ project, eager }) {
       {project.media ? (
         <Photo media={project.media} eager={eager} />
       ) : (
-        <Schedule />
+        <Schedule change={project.slotChanges[0]} />
       )}
     </div>
   );
@@ -154,6 +172,8 @@ export function Project({ project: p }) {
             {p.video.caption}
           </figcaption>
         </figure>
+      ) : p.slotChanges ? (
+        <SlotDemo changes={p.slotChanges} />
       ) : (
         <Media project={p} eager />
       )}

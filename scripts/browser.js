@@ -141,6 +141,22 @@ async function checkPages() {
   assert.ok(await plain.isVisible("h1"));
   await plain.click("a.feature");
   assert.ok(await plain.isVisible(".flow"));
+  await plain.goto("/work/appointment-system/");
+  const slots = plain.getByRole("radiogroup");
+  const change = slots.locator(".calendar:visible .selected-time span");
+  await slots.getByRole("radio").first().focus();
+  for (const transition of [
+    "Available → Pending",
+    "Pending → Booked",
+    "Pending → Available",
+    "Available → Unavailable",
+  ]) {
+    assert.equal(await change.innerText(), transition);
+    await plain.keyboard.press("ArrowDown");
+  }
+  await plain.setViewportSize({ width: 320, height: 700 });
+  await slots.getByText("Doctor schedules a break").click();
+  assert.equal(await change.innerText(), "Available → Unavailable");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.locator(".intro a").first().click();

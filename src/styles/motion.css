@@ -62,7 +62,7 @@
   .orbit:hover {
     rotate: -18deg;
   }
-  .feature:hover :is(img, svg.calendar) {
+  .feature:hover :is(img, .calendar) {
     transform: perspective(800px) rotateY(-7deg) scale(1.04);
   }
   .line:hover svg,
